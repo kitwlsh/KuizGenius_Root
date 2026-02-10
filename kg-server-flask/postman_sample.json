@@ -1,0 +1,92 @@
+{
+    "info": {
+        "_postman_id": "kuiz-genius-api-test",
+        "name": "Kuiz-Genius API Sample",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/health",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "health"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Generate Quiz",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"keyword\": \"Python Programming\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:5000/api/generate-quiz",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "api",
+                        "generate-quiz"
+                    ]
+                }
+            },
+            "response": [
+                {
+                    "name": "Success Response Example",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"keyword\": \"Python\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/generate-quiz",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "generate-quiz"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "body": "{\n    \"keyword\": \"Python\",\n    \"philosophy\": \"LSH (Learn, Share, High) - 배우고 공유하며 더 높은 곳으로\",\n    \"quizzes\": [\n        {\n            \"answer\": \"Python\",\n            \"explanation\": \"본문 내용: Python is an interpreted, high-level, general-purpose programming language. 이 내용은 'Python'의 주요 특징을 설명합니다. (LSH: 지식의 가치를 높이는 공유)\",\n            \"id\": 1,\n            \"options\": [\n                \"Python\",\n                \"Unknown\",\n                \"None of above\",\n                \"Incorrect Data\"\n            ],\n            \"question\": \"'Python'와(과) 관련된 다음 내용 중 빈칸에 들어갈 적절한 단어는? \\n\\n\\\" _____ is an interpreted, high-level, general-purpose programming language. \\\"\"\n        }\n    ],\n    \"total_quizzes\": 1\n}"
+                }
+            ]
+        }
+    ]
+}
